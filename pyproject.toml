@@ -4,16 +4,16 @@ build-backend = "hatchling.build"
 
 [project]
 name = "depmapagent"
-version = "0.1.0"
-description = "MCP adapter for DepMap portal/API metadata, datasets, cell lines, genes, compounds, and cancer dependency evidence review."
+version = "0.2.0"
+description = "Read DepMap portal metadata and downloadable dataset listings for cancer dependency evidence review. The portal may show a browser verification page to scripts."
 readme = "README.md"
 license = {text = "Apache-2.0"}
 authors = [{name = "Baranzini Lab", email = "wanjun.gu@ucsf.edu"}]
 requires-python = ">=3.11"
 dependencies = [
-    "fastmcp>=2.11.2",
-    "httpx>=0.28.1",
-    "pydantic>=2.11.7",
+    "fastmcp>=4.0,<5",
+    "httpx>=0.28.1,<1",
+    "pydantic>=2.11.7,<3",
 ]
 
 [project.scripts]
@@ -23,6 +23,7 @@ depmapagent = "depmapagent.cli:main"
 packages = ["src/depmapagent"]
 
 [tool.uv]
+# cryptography (pulled in by fastmcp) has no Intel Mac wheels from 49 on.
 constraint-dependencies = [
     "cryptography<49; sys_platform == 'darwin' and platform_machine == 'x86_64'",
 ]

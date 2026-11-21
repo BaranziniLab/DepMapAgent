@@ -1,0 +1,47 @@
+{
+  "kit_spec": 1,
+  "service": "depmap",
+  "service_title": "DepMap portal",
+  "kind": "adapter",
+  "log_level_env": "DEPMAP_LOG_LEVEL",
+  "instructions": "DepMapAgent reads the DepMap portal. Start with /no-captcha/download/files on the depmap target. If a call returns an HTML page titled Verification, the portal is asking for a browser check that a script cannot pass; say so and ask the person to download the file in a browser instead of retrying.",
+  "targets": [
+    {
+      "name": "depmap",
+      "title": "DepMap portal API",
+      "base_url": "https://depmap.org/portal/api",
+      "credential": {
+        "env": "DEPMAP_API_KEY",
+        "scheme": "bearer",
+        "required": false
+      },
+      "get_routes": [
+        "/**"
+      ],
+      "max_response_bytes": 5000000,
+      "documentation": "https://depmap.org/portal/",
+      "examples": [
+        "/no-captcha/download/files"
+      ]
+    },
+    {
+      "name": "depmap_downloads",
+      "title": "DepMap portal download pages",
+      "base_url": "https://depmap.org/portal/download",
+      "credential": {
+        "env": "DEPMAP_API_KEY",
+        "scheme": "bearer",
+        "required": false
+      },
+      "get_routes": [
+        "/**"
+      ],
+      "max_response_bytes": 5000000,
+      "examples": [
+        "/all/"
+      ]
+    }
+  ],
+  "id": "depmapagent",
+  "display_name": "DepMapAgent"
+}

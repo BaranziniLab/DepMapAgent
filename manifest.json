@@ -1,33 +1,33 @@
 {
   "name": "depmapagent",
   "display_name": "DepMapAgent",
-  "description": "MCP adapter for DepMap portal/API metadata, datasets, cell lines, genes, compounds, and cancer dependency evidence review.",
-  "version": "0.1.0",
+  "description": "Read DepMap portal metadata and downloadable dataset listings for cancer dependency evidence review. The portal may show a browser verification page to scripts.",
+  "version": "0.2.0",
   "entry_point": "depmapagent",
   "repository": "https://github.com/BaranziniLab/DepMapAgent",
   "license": "Apache-2.0",
-  "tools_count": 6,
+  "tools_count": 2,
   "env_vars": [
     {
       "key": "DEPMAP_API_KEY",
       "required": false,
       "auto_propagate": false,
-      "description": "Optional DepMap API key",
+      "description": "Optional DepMap key, sent only to depmap.org",
       "secret": true
     },
     {
       "key": "DEPMAP_LOG_LEVEL",
       "required": false,
       "auto_propagate": true,
+      "default": "INFO",
       "description": "Logging level",
-      "secret": false,
-      "default": "INFO"
+      "secret": false
     }
   ],
   "skills": [
     {
       "name": "depmap-cancer-dependency",
-      "description": "Use DepMapAgent for DepMap cancer dependency workflows with provenance-first, guarded tool/API access."
+      "description": "How to call DepMapAgent's tools to read DepMap dataset listings."
     }
   ]
 }
