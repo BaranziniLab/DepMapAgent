@@ -7,6 +7,8 @@ description: "How to call DepMapAgent's tools to read DepMap dataset listings."
 
 This skill says how to call the DepMapAgent extension's tools. For the method itself, use the BAAM skill `crispr-screens`.
 
+**The DepMap portal blocks automated downloads.** It uses a Cloudflare Turnstile check that a script cannot pass. If a call returns an HTML page titled Verification, or any block, do not retry: tell the person the portal blocks automated downloads and ask them to download the file in a browser at https://depmap.org/portal/download/all/.
+
 ## Tools
 
 - `depmap_status`: shows which targets are configured, their routes and which settings are present. It never shows a value and makes no network call.

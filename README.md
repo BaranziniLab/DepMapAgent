@@ -1,11 +1,11 @@
 # DepMapAgent
 
-Read DepMap portal metadata and downloadable dataset listings for cancer dependency evidence review. The portal may show a browser verification page to scripts.
+Read DepMap portal metadata and downloadable dataset listings for cancer dependency evidence review. **The DepMap portal blocks automated downloads.** It protects its pages and files with a Cloudflare Turnstile check that a script cannot pass, so this extension often cannot fetch DepMap data. When that happens, download the file in a browser at <https://depmap.org/portal/download/all/> instead. This extension is being retired; 0.2.0 is its last release.
 
 Current version: **0.2.0**
 
 This is a Biorouter extension (a `.brxt` bundle) built on the BRXT adapter kit
-1.0.0. Install it from BAAM in Biorouter, or from a file:
+1.0.1. Install it from BAAM in Biorouter, or from a file:
 
 ```bash
 biorouter extension install dist/depmapagent.brxt

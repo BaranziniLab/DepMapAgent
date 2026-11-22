@@ -1,7 +1,7 @@
 {
   "name": "depmapagent",
   "display_name": "DepMapAgent",
-  "description": "Read DepMap portal metadata and downloadable dataset listings for cancer dependency evidence review. The portal may show a browser verification page to scripts.",
+  "description": "Read DepMap portal metadata and dataset listings for cancer dependency evidence review. The DepMap portal blocks automated downloads, so for data files the person should download in a browser.",
   "version": "0.2.0",
   "entry_point": "depmapagent",
   "repository": "https://github.com/BaranziniLab/DepMapAgent",

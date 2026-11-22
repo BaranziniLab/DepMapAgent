@@ -4,7 +4,7 @@
   "service_title": "DepMap portal",
   "kind": "adapter",
   "log_level_env": "DEPMAP_LOG_LEVEL",
-  "instructions": "DepMapAgent reads the DepMap portal. Start with /no-captcha/download/files on the depmap target. If a call returns an HTML page titled Verification, the portal is asking for a browser check that a script cannot pass; say so and ask the person to download the file in a browser instead of retrying.",
+  "instructions": "DepMapAgent reads the DepMap portal. The DepMap portal blocks automated downloads: it guards its pages and files with a Cloudflare Turnstile check that a script cannot pass, so this extension often cannot fetch DepMap data. When a call returns an HTML page titled Verification or any other block, do not retry; tell the person plainly that the portal blocks automated downloads and ask them to download the file in a browser at https://depmap.org/portal/download/all/. Otherwise, start with /no-captcha/download/files on the depmap target.",
   "targets": [
     {
       "name": "depmap",
