@@ -1,4 +1,6 @@
-# DepMapAgent
+# DepMap
+
+A Biorouter extension for the DepMap cancer dependency portal.
 
 Read DepMap portal metadata and downloadable dataset listings for cancer dependency evidence review. **The DepMap portal blocks automated downloads.** It protects its pages and files with a Cloudflare Turnstile check that a script cannot pass, so this extension often cannot fetch DepMap data. When that happens, download the file in a browser at <https://depmap.org/portal/download/all/> instead. This extension is being retired; 0.2.0 is its last release.
 
